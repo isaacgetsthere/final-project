@@ -361,3 +361,30 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# CMake build directories and generated files
+build/
+build-*/
+cmake-build-*/
+out/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+Makefile
+*.cmake
+CMakeLists.txt.user*
+CMakeUserPresets.json
+compile_commands.json
+
+# Keep the CMake source files themselves tracked
+!CMakeLists.txt
+!CMakePresets.json
+
+# Clang tooling files (keep .clang-format tracked)
+.clang*
+!.clang-format
+.cache/clangd/
+compile_flags.txt
