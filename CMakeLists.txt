@@ -18,6 +18,25 @@ add_executable(FinalProject ${FINAL_PROJECT_SOURCES} ${FINAL_PROJECT_HEADERS})
 
 target_include_directories(FinalProject PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
+# Pull FTXUI in at configure time so no package manager or install step is
+# needed. The sources are cached in build/_deps and reused on later builds.
+include(FetchContent)
+
+# Only build the parts of FTXUI the game uses.
+set(FTXUI_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(FTXUI_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+set(FTXUI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(FTXUI_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(ftxui
+    GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI
+    GIT_TAG v7.0.3
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(ftxui)
+
+target_link_libraries(FinalProject PRIVATE ftxui::component)
+
 # Keep the real folder layout in IDE projects, including Visual Studio.
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${FINAL_PROJECT_SOURCES} ${FINAL_PROJECT_HEADERS})
 
