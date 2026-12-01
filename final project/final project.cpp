@@ -18,7 +18,7 @@ struct kingCrab
 
 struct golemBoss
 {
-
+    int hp;
 };
 
 
@@ -27,33 +27,33 @@ struct knife
 {
     int atk, dmg, maxDurability, currentDurability;
     
-        void Attack()
+    void Attack()
+    {
+        if (currentDurability <= 0)
         {
+            std::cout << "Well it was rusty.. it broke." << std::endl;
+            return;
+        }
+
+        int dmg = 12;
+        float chanceOfAttack = rand() % 10 + 1;
+        if (chanceOfAttack < 8)
+        {
+            currentDurability--;
+
+            std::cout << "You attacked for" << dmg 
+            << " damage!" << "Durability: (" << currentDurability << "/" << maxDurability << std::endl;
             if (currentDurability <= 0)
             {
-                std::cout << "Well it was rusty.. it broke." << std::endl;
-                return;
+                std::cout << "it kinda broke atleast you hit though" << std::endl;
             }
-
-            int dmg = 12;
-            float chanceOfAttack = rand() % 10 + 1;
-            if (chanceOfAttack < 8)
-            {
-                currentDurability--;
-
-                std::cout << "You attacked for" << dmg 
-                << " damage!" << "Durability: (" << currentDurability << "/" << maxDurability << std::endl;
-                if (currentDurability <= 0)
-                {
-                    std::cout << "it kinda broke atleast you hit though" << std::endl;
-                }
                 
-            }
-            else
-            {
-                std::cout << "you missed" << std::endl;
-            }
         }
+        else
+        {
+            std::cout << "you missed" << std::endl;
+        }
+    }
 };
 
 knife newKnife()
@@ -156,6 +156,8 @@ broadsword newbroadsword()
 
 int main()
 {
+    //asdfasdfasd
+
     knife myKnife = newKnife();
 
     std::cout << "Hello, welcome to my world." << std::endl;
